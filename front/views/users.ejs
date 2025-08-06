@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список пользователей</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+    <%- include("partials/header") %>
+
+    <div class="container">
+        <h1>Список пользователей</h1>
+        <ul>
+            <% for (let user of users) {%>
+                <li>
+                    <%= user.name %> (<%= user.age %> лет)
+                    <form action="/delete/<%= user.id %>" method="POST" style="display:inline">
+                        <button type="submit">Удалить</button>
+                    </form>
+                </li>    
+            <% } %>
+        </ul>
+
+        <form action="/clear" method="POST">
+            <button type="submit">Очистить список</button>
+        </form>
+
+        <div style="text-align: right; margin-top: 20px;">
+            <% if (isAdultFilter) {%>
+                <form action="/users" method="get">
+                    <button type="submit">Убрать фильтер</button>
+                </form>
+            <% } else { %>
+                <form action="/users" method="get">
+                    <input type="hidden" name="filter" value="adult">
+                    <button type="submit">Показать взрослых (18–99 лет)</button>
+                </form>
+            <% } %>
+        </div>
+
+        <div style="text-align: right; margin-top: 20px;">
+            <a class="back-link" href="/form">← Назад к форме</a>
+        </div>
+    </div>
+
+    <%- include("partials/footer") %>
+</body>
+</html>

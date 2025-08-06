@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css" /> 
+</head>
+<body>
+    <header style="text-align:center; margin-bottom: 20px;">
+        <h2>Добро пожаловать в мини-приложение на Express</h2>
+    </header>
+    <nav>
+        <a href="/form" class="<%= title === 'Форма' ? 'active' : '' %>">Форма</a>
+        <a href="/users"class="<%= title === 'Список пользователей' ? 'active' : '' %>">Пользователи</a>
+        <a href="/about"class="<%= title === 'О проекте' ? 'active' : '' %>">О проекте</a>
+    </nav>
+    <main>
+</body>
+</html>
