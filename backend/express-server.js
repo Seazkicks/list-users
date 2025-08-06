@@ -60,7 +60,7 @@ app.get("/form", (req, res) => {
 })
 
 app.get("/", (req, res) => {
-    res.send("Привет от Express-сервера ghgfgfg 👋")
+    res.send("Привет от Express-сервера 👋")
 });
 
 app.get("/about", (req, res) => {
